@@ -27,9 +27,6 @@
                         @foreach ($rules as $rule)
                             <li class="grid grid-cols-1 gap-1 px-3 py-2 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_11rem] md:items-center md:gap-x-4 md:gap-y-0">
                                 <p class="font-medium text-gray-900 dark:text-gray-100 md:row-span-2">{{ $rule->role->name }}
-                                    @if ($rule->primary)
-                                        <span class="ms-1 rounded bg-indigo-50 dark:bg-indigo-900/50 px-1.5 py-0.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">{{ __('Primary') }}</span>
-                                    @endif
                                 </p>
                                 <p class="break-words text-gray-600 dark:text-gray-400">
                                     {{ __(\TornadoEngine\AccessGoogle\Models\Rule::TYPES[$rule->type]) }}: <code class="font-mono">{{ $rule->value }}</code>@if ($rule->type === 'ou' && $rule->sub_ous) {{ __('and sub-OUs') }}@endif
@@ -40,10 +37,6 @@
                                     @endif
                                 </p>
                                 <span class="-ms-2 flex md:col-start-3 md:row-span-2 md:row-start-1 md:ms-0 md:justify-end">
-                                    <form method="POST" action="{{ route('access.google.rules.primary', $rule) }}">
-                                        @csrf
-                                        <button class="min-h-11 px-2 text-sm text-gray-700 dark:text-gray-300 underline">{{ $rule->primary ? __('Not primary') : __('Make primary') }}</button>
-                                    </form>
                                     <form method="POST" action="{{ route('access.google.rules.destroy', $rule) }}">
                                         @csrf
                                         @method('DELETE')
@@ -54,8 +47,6 @@
                         @endforeach
                     </ul>
                 @endif
-
-                @include('access::primary-missed', ['missed' => $missed])
 
                 @if ($roles->isEmpty())
                     <p>{!! __('Make a role on the :roles tab first.', ['roles' => '<a href="'.route('access.roles.index').'" class="font-medium text-indigo-600 dark:text-indigo-400 underline">'.e(__('Roles')).'</a>']) !!}</p>

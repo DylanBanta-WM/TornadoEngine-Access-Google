@@ -20,7 +20,7 @@ class Rule extends Model
 
     protected $table = 'access_google_rules';
 
-    protected $fillable = ['role_id', 'type', 'value', 'sub_ous', 'primary', 'matched'];
+    protected $fillable = ['role_id', 'type', 'value', 'sub_ous', 'matched'];
 
     /** How the rule reads on the page, for example: the OU /Students. */
     public function describe(): string
@@ -47,6 +47,6 @@ class Rule extends Model
 
     protected function casts(): array
     {
-        return ['sub_ous' => 'boolean', 'primary' => 'boolean', 'matched' => 'integer'];
+        return ['sub_ous' => 'boolean', 'matched' => 'integer'];
     }
 }
